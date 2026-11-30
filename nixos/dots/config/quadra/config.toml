@@ -32,7 +32,7 @@ notify_server_location = true
 cpu_core_limit = 0
 video_memory_mb = 0
 block_telemetry = true
-web_window = false
+web_window = true
 theme = "adwaita"
 advanced_settings_visible = true
 
