@@ -10,6 +10,9 @@
       inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.quadra
     ];
 
-    xdg.configFile."quadra/config.toml".source = ../../../dots/config/quadra/config.toml;
+    xdg.configFile."quadra/config.toml" = {
+      source = ../../../dots/config/quadra/config.toml;
+      force = true;
+    };
   };
 }
