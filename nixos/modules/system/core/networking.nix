@@ -26,7 +26,7 @@
     enable = true;
     settings.Resolve = {
       # -- all system queries go through the local validating resolver
-      DNS = ["127.0.0.1:5335"];
+      DNS = ["127.0.0.1:5053"];
       DNSOverTLS = "false";
       DNSSEC = "false";
       Domains = ["~."];

@@ -3,7 +3,7 @@
     dnscrypt-proxy = {
       enable = true;
       settings = {
-        listen_addresses = ["127.0.0.1:5353"];
+        listen_addresses = ["127.0.0.1:5053"];
         server_names = ["cloudflare"];
         ipv4_servers = true;
         ipv6_servers = false;
@@ -32,7 +32,7 @@
         forward-zone = [
           {
             name = ".";
-            forward-addr = ["127.0.0.1@5353"];
+            forward-addr = ["127.0.0.1@5053"];
             forward-first = false;
           }
         ];
