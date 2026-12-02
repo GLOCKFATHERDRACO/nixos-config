@@ -8,7 +8,7 @@
   config = lib.mkIf system.security.sshd {
     services.openssh = {
       enable = true;
-      openFirewall = false;
+      openFirewall = true;
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
