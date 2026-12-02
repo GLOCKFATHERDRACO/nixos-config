@@ -30,6 +30,7 @@
     homeManagerModules = [
       inputs.nixcord.homeModules.nixcord
       inputs.pear-desktop.homeManagerModules.default
+      inputs.nix-index-database.homeModules.default
     ];
 
     # -- builders
@@ -109,6 +110,11 @@
 
     pear-desktop = {
       url = "github:h-banii/pear-desktop-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

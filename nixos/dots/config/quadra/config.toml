@@ -57,6 +57,3 @@ FFlagTaskSchedulerLimitFrequency = false
 FIntRenderMaxDrawCallsPerFrame = 500
 DFIntDebugFRMQualityLevelOverride = 1
 FFlagDebugForceFSMCPULightCulling = true
-FFlagDebugDisableTelemetryEphemeralCounter = true
-FFlagDebugDisableTelemetryEphemeralStat = true
-DFFlagDebugRenderForceTechnologyVoxel = true
