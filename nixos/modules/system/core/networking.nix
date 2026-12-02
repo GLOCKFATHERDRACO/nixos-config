@@ -17,7 +17,7 @@
       };
     };
 
-    # -- wifi (iwd backend)
+    # -- wifi (if iwd backend)
     # wireless.iwd.enable = true;
   };
 
@@ -25,17 +25,10 @@
   services.resolved = {
     enable = true;
     settings.Resolve = {
-      DNS = [
-        # -- IPv4
-        "1.1.1.1#cloudflare-dns.com"
-        "1.0.0.1#cloudflare-dns.com"
-
-        # -- IPv6
-        "2606:4700:4700::1111#cloudflare-dns.com"
-        "2606:4700:4700::1001#cloudflare-dns.com"
-      ];
-      DNSOverTLS = "true";
-      DNSSEC = "allow-downgrade";
+      # -- all system queries go through the local validating resolver
+      DNS = ["127.0.0.1:5335"];
+      DNSOverTLS = "false";
+      DNSSEC = "false";
       Domains = ["~."];
       FallbackDNS = [];
       LLMNR = "false";

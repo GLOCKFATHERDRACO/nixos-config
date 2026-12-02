@@ -28,9 +28,9 @@
 
     # -- home manager modules
     homeManagerModules = [
-      inputs.nixcord.homeModules.nixcord
-      inputs.pear-desktop.homeManagerModules.default
       inputs.nix-index-database.homeModules.default
+      inputs.pear-desktop.homeManagerModules.default
+      inputs.nixcord.homeModules.nixcord
     ];
 
     # -- builders
