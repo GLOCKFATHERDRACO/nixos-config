@@ -8,7 +8,8 @@
         ipv4_servers = true;
         ipv6_servers = false;
         require_dnssec = false;
-        bootstrap_resolvers = ["1.1.1.1:53"];
+        bootstrap_resolvers = ["1.1.1.1:53" "9.9.9.9:53"];
+        cache = false;
       };
     };
 
@@ -25,9 +26,14 @@
           do-udp = true;
           do-tcp = true;
           qname-minimisation = true;
+          prefetch = true;
+          prefetch-key = true;
+          serve-expired = true;
+          serve-expired-ttl = 400;
           harden-dnssec-stripped = true;
           val-permissive-mode = false;
           do-not-query-localhost = false;
+          edns-buffer-size = 1232;
         };
         forward-zone = [
           {

@@ -15,6 +15,10 @@
         backend = "wpa_supplicant"; # change to "iwd" if you feel like it
         macAddress = "random";
       };
+      connectionConfig = {
+        "ipv4.ignore-auto-dns" = true;
+        "ipv6.ignore-auto-dns" = true;
+      };
     };
 
     # -- wifi (if iwd backend)
@@ -26,7 +30,7 @@
     enable = true;
     settings.Resolve = {
       # -- all system queries go through the local validating resolver
-      DNS = ["127.0.0.1:5053"];
+      DNS = ["127.0.0.1"];
       DNSOverTLS = "false";
       DNSSEC = "false";
       Domains = ["~."];
