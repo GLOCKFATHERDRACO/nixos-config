@@ -186,20 +186,6 @@ in {
         example = ["0.0.0.0/0"];
         description = "Prefixes routed into the tunnel. `0.0.0.0/0` makes this a full tunnel.";
       };
-
-      dnsZone = mkOption {
-        type = types.nullOr types.str;
-        default = null;
-        example = "vpn.example";
-        description = "Internal zone the VPN's resolver answers, forwarded by unbound rather than set on the link.";
-      };
-
-      dnsServers = mkOption {
-        type = types.listOf types.str;
-        default = [];
-        example = ["10.8.0.1"];
-        description = "Resolvers for `dnsZone`, reachable inside the tunnel.";
-      };
     };
   };
 
@@ -215,12 +201,8 @@ in {
         message = "security.sshd is enabled but git.key is empty, so sshd would start with no authorized keys.";
       }
       ++ lib.optional config.vpn.enable {
-        assertion = config.vpn.endpoint != "" && config.vpn.publicKey != "";
-        message = "vpn.enable requires vpn.endpoint and vpn.publicKey.";
-      }
-      ++ lib.optional (config.vpn.dnsZone != null) {
-        assertion = config.vpn.dnsServers != [];
-        message = "vpn.dnsZone is set but vpn.dnsServers is empty.";
+        assertion = config.vpn.endpoint != "" && config.vpn.publicKey != "" && config.vpn.addresses != [];
+        message = "vpn.enable requires vpn.endpoint, vpn.publicKey and vpn.addresses.";
       };
   };
 }
