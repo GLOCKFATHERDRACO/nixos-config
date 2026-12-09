@@ -3,8 +3,9 @@
     ./theme.nix
     ./apps
     ./cli
-    ./dev
+    ./editor
     ./gaming
+    ./packages
     ./shell
     ./terminal
     ./xdg

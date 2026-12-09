@@ -1,8 +1,5 @@
 {pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
-    # -- nix
-    alejandra
-
+  home.packages = with pkgs; [
     # -- network
     curl
     croc
@@ -18,7 +15,6 @@
     # -- utils
     file
     jq
-    python3
     tldr
     pinentry-gnome3
   ];

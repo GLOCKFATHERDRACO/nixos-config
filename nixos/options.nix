@@ -152,41 +152,6 @@ in {
         description = "Git hosts rewritten from https to ssh.";
       };
     };
-
-    # -- the tunnel never touches DNS: resolved and unbound stay the only
-    # -- resolver chain, so nothing here names a nameserver for the link
-    vpn = {
-      enable = mkOption {
-        type = types.bool;
-        default = false;
-        description = "Bring up the WireGuard tunnel on this host.";
-      };
-
-      endpoint = mkOption {
-        type = types.str;
-        example = "vpn.example.com:51820";
-        description = "Peer endpoint as `host:port`. A literal IP avoids a boot-time resolution race.";
-      };
-
-      publicKey = mkOption {
-        type = types.str;
-        example = "xTIBA5rboUvnH4htodjb6e697QjLERt1NAB4mZqp8Dg=";
-        description = "The server's public key. Not secret.";
-      };
-
-      addresses = mkOption {
-        type = types.listOf types.str;
-        example = ["10.8.0.2/32"];
-        description = "Addresses assigned to this host on the tunnel.";
-      };
-
-      allowedIPs = mkOption {
-        type = types.listOf types.str;
-        default = ["10.8.0.0/24"];
-        example = ["0.0.0.0/0"];
-        description = "Prefixes routed into the tunnel. `0.0.0.0/0` makes this a full tunnel.";
-      };
-    };
   };
 
   config = {
@@ -199,10 +164,6 @@ in {
       ++ lib.optional config.security.sshd {
         assertion = config.git.key != "";
         message = "security.sshd is enabled but git.key is empty, so sshd would start with no authorized keys.";
-      }
-      ++ lib.optional config.vpn.enable {
-        assertion = config.vpn.endpoint != "" && config.vpn.publicKey != "" && config.vpn.addresses != [];
-        message = "vpn.enable requires vpn.endpoint, vpn.publicKey and vpn.addresses.";
       };
   };
 }

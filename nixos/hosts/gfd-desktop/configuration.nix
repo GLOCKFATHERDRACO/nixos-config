@@ -17,7 +17,6 @@
       with pkgs; [
         steamguard-cli
         audacity
-        godot-mono
         libreoffice
         papers
       ];
