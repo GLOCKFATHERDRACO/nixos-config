@@ -20,7 +20,7 @@
       efi.canTouchEfiVariables = true;
     };
 
-    # secure boot allegedly
+    # secure boot
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";

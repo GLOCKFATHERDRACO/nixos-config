@@ -13,8 +13,6 @@ in
 
       extensions = [
         "git-firefly"
-        "codebook"
-        "path-server"
         "nix"
         "lua"
         "toml"

@@ -55,7 +55,7 @@ in {
       mpv = mkToggle "mpv, because it just works";
       obs = mkToggle "OBS Studio";
       zed = mkToggle "Zeditor";
-      quadra = mkToggle "Quadra, for MY KIDS ofc";
+      quadra = mkToggle "Roblox, for MY KIDS ofc";
 
       virtualization = mkToggle "Podman and libvirtd";
 
